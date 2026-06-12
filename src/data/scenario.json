@@ -1,0 +1,669 @@
+{
+  "$schema": "novonordisk-eventaudit-prototype-v1",
+  "_meta": {
+    "description": "Cenário-âncora para protótipo de auditoria de eventos. Um único evento Standalone com modelo LTN, com inconsistências plantadas para demonstrar todas as categorias de flag.",
+    "tipo_evento_escopo": "Standalone",
+    "modelo_logistica": "LTN",
+    "premissa": "Os 12 aspectos do checklist consolidado (Ethics Navigator + Adendo Brasil + Interfarma) já foram validados em reunião multilateral entre Auditoria + Eventos + LECQ.",
+    "data_geracao": "2026-05-09",
+    "versao": "1.0"
+  },
+
+  "tipos_evento": {
+    "Standalone": {
+      "label": "Standalone Médico",
+      "lista_presenca_obrigatoria": true,
+      "aprovacao_medical_obrigatoria": true,
+      "agencia_logistica": true,
+      "agencia_producao": false,
+      "aspectos_aplicaveis": ["A01","A02","A03","A04","A04b","A05b","A05c","A06","A06b","A07","A08","A09"]
+    },
+    "AdvisoryBoard": { "label": "Advisory Board", "_aplicavel_no_mvp": false },
+    "CongressoNacional": { "label": "Congresso Nacional", "_aplicavel_no_mvp": false },
+    "DCC": { "label": "DCC / Mini Meeting", "_aplicavel_no_mvp": false }
+  },
+
+  "checklist_aspectos": [
+    {
+      "id": "A01",
+      "nome": "Propósito e justificativa do evento",
+      "tipo_auditoria": "comportamental",
+      "responsavel_raci": { "auditoria": "—", "coordenacao": "R", "lecq": "A" },
+      "fonte_evidencia": "Campo 'justificativa' no SELAS + e-mail do requisitante",
+      "criticidade_se_ausente": "vermelho",
+      "gap_historico": true,
+      "regra_validacao": "Campo justificativa preenchido com mínimo 50 caracteres + e-mail anexado"
+    },
+    {
+      "id": "A02",
+      "nome": "Critério de elegibilidade dos convidados",
+      "tipo_auditoria": "comportamental",
+      "responsavel_raci": { "auditoria": "I", "coordenacao": "R", "lecq": "A" },
+      "fonte_evidencia": "Justificativa por HCP convidado + CV Eletrônico válido",
+      "criticidade_se_ausente": "vermelho",
+      "gap_historico": true,
+      "regra_validacao": "Cada HCP convidado deve ter justificativa científica + CV Eletrônico < 2 anos"
+    },
+    {
+      "id": "A03",
+      "nome": "Local e espaço do evento",
+      "tipo_auditoria": "comportamental",
+      "responsavel_raci": { "auditoria": "I", "coordenacao": "R", "lecq": "A" },
+      "fonte_evidencia": "Print booking + e-mail aprovação jurídica + NF do espaço",
+      "criticidade_se_ausente": "amarelo",
+      "gap_historico": true,
+      "regra_validacao": "Print de pesquisa de local + evidência de validação anti-luxo arquivada"
+    },
+    {
+      "id": "A04",
+      "nome": "Viagens e acomodações — classe aérea",
+      "tipo_auditoria": "financeira",
+      "responsavel_raci": { "auditoria": "R", "coordenacao": "C", "lecq": "I" },
+      "fonte_evidencia": "Bilhetes aéreos PDF + relatório aéreo LTN (com CPF)",
+      "criticidade_se_ausente": "vermelho",
+      "gap_historico": false,
+      "regra_validacao": "Classe econômica obrigatória; executiva apenas com e-mail formal de aprovação"
+    },
+    {
+      "id": "A04b",
+      "nome": "Rooming List e check-in/checkout",
+      "tipo_auditoria": "financeira",
+      "responsavel_raci": { "auditoria": "R", "coordenacao": "C", "lecq": "I" },
+      "fonte_evidencia": "Rooming List LTN + relatório gerencial do hotel",
+      "criticidade_se_ausente": "vermelho",
+      "gap_historico": false,
+      "regra_validacao": "Hospedagem dentro da janela do evento (D-1 a D+1) + hóspede deve constar nos convidados aprovados"
+    },
+    {
+      "id": "A05a",
+      "nome": "Hospitalidade — A&B em pacote (Produção)",
+      "tipo_auditoria": "financeira",
+      "_nao_aplicavel_no_mvp": "Standalone com LTN usa modelo individual (A05b)",
+      "regra_validacao": "Per capita ≤ R$ 300 (almoço/jantar)"
+    },
+    {
+      "id": "A05b",
+      "nome": "Hospitalidade — A&B individual (LTN)",
+      "tipo_auditoria": "financeira",
+      "responsavel_raci": { "auditoria": "R", "coordenacao": "C", "lecq": "I" },
+      "fonte_evidencia": "Cupons individuais assinados + relatório consumo do hotel",
+      "criticidade_se_ausente": "vermelho",
+      "gap_historico": false,
+      "limites": {
+        "hcp_refeicao": 180.00,
+        "staff_refeicao": 120.00,
+        "gorjeta_max_pct": 10,
+        "cover_charge": "vedado",
+        "frigobar_permitido": ["água", "refrigerante"]
+      },
+      "regra_validacao": "Per capita ≤ R$ 180 (HCP) / ≤ R$ 120 (staff); sem cover; gorjeta ≤ 10%; frigobar restrito"
+    },
+    {
+      "id": "A05c",
+      "nome": "Hospitalidade — Bebida alcoólica",
+      "tipo_auditoria": "financeira",
+      "responsavel_raci": { "auditoria": "R", "coordenacao": "C", "lecq": "I" },
+      "fonte_evidencia": "Cupons individuais ou nota geral",
+      "criticidade_se_ausente": "vermelho",
+      "regras": {
+        "almoco": "vedada",
+        "jantar": "até 2 long necks por pessoa OU 1 garrafa de vinho para 2 pessoas"
+      }
+    },
+    {
+      "id": "A06",
+      "nome": "Contratos e suporte a patrocinados (Speaker/HCP)",
+      "tipo_auditoria": "financeira",
+      "responsavel_raci": { "auditoria": "I", "coordenacao": "R", "lecq": "A" },
+      "fonte_evidencia": "Aceite eletrônico HCP no SELAS (EDC) + contrato Coupa+DocuSign",
+      "criticidade_se_ausente": "vermelho",
+      "regra_validacao": "Aceite registrado para todo HCP convidado; data do pagamento ao Speaker > data do evento (não-antecipação)"
+    },
+    {
+      "id": "A06b",
+      "nome": "Aceites vs serviços utilizados",
+      "tipo_auditoria": "financeira",
+      "responsavel_raci": { "auditoria": "R", "coordenacao": "C", "lecq": "I" },
+      "fonte_evidencia": "RSVP da agência + relatório geral SELAS + faturamento",
+      "criticidade_se_ausente": "amarelo",
+      "regra_validacao": "Para cada HCP: bilhete + hotel + A&B faturados devem corresponder aos serviços que ele aceitou no SELAS"
+    },
+    {
+      "id": "A07",
+      "nome": "Conteúdo científico da agenda (≥ 75% científico)",
+      "tipo_auditoria": "comportamental",
+      "responsavel_raci": { "auditoria": "I", "coordenacao": "R", "lecq": "A" },
+      "fonte_evidencia": "Agenda do evento (SELAS) + e-mail de aprovação Medical de aula/slides",
+      "criticidade_se_ausente": "vermelho",
+      "gap_historico": true,
+      "regra_validacao": "Agenda com ≥ 75% conteúdo científico (heurística por palavras-chave) + e-mail Medical anexado"
+    },
+    {
+      "id": "A08",
+      "nome": "Custos e pagamentos — batimento PO vs notas fiscais",
+      "tipo_auditoria": "financeira",
+      "responsavel_raci": { "auditoria": "R", "coordenacao": "C", "lecq": "I" },
+      "fonte_evidencia": "PO Coupa + planilha fechamento agência + NFs",
+      "criticidade_se_ausente": "vermelho",
+      "regra_validacao": "Soma das NFs ≤ valor da PO; margem agência ≤ 25% (regra global Novo Nordisk)"
+    },
+    {
+      "id": "A09",
+      "nome": "Prova de execução (fotos, lista de presença, slides)",
+      "tipo_auditoria": "comportamental",
+      "responsavel_raci": { "auditoria": "I", "coordenacao": "R", "lecq": "I" },
+      "fonte_evidencia": "Lista de presença EDC/SELAS + fotos + slides + ata",
+      "criticidade_se_ausente": "amarelo",
+      "gap_historico_parcial": "Lista presença é coletada; fotos/slides/ata historicamente não chegam à pasta de auditoria",
+      "regra_validacao": "Lista presença + fotos + slides aprovados arquivados"
+    }
+  ],
+
+  "regras_validacao": [
+    { "id": "R01", "aspecto": "A01", "condicao": "evento.justificativa.length < 50 || !evento.justificativa_email", "flag": "vermelho", "mensagem": "Propósito do evento não documentado adequadamente" },
+    { "id": "R02", "aspecto": "A02", "condicao": "hcp_convidado.justificativa_elegibilidade vazia", "flag": "vermelho", "mensagem": "HCP convidado sem justificativa científica de elegibilidade" },
+    { "id": "R03", "aspecto": "A02", "condicao": "hcp.cv_eletronico_valido_ate < hoje", "flag": "amarelo", "mensagem": "CV Eletrônico do HCP expirado (>2 anos)" },
+    { "id": "R04", "aspecto": "A02", "condicao": "hcp.fmv_consumido_ano + fee_evento > hcp.cap_fmv_anual", "flag": "vermelho", "mensagem": "Convite ultrapassa cap anual de FMV do HCP" },
+    { "id": "R05", "aspecto": "A03", "condicao": "!evento.local_validado", "flag": "amarelo", "mensagem": "Validação do local (anti-luxo) ausente" },
+    { "id": "R06", "aspecto": "A04", "condicao": "bilhete.classe == 'executiva' && !bilhete.aprovacao_email", "flag": "vermelho", "mensagem": "Bilhete em classe executiva sem aprovação formal" },
+    { "id": "R07", "aspecto": "A04", "condicao": "count(bilhetes_por_cpf) > 1 && !bilhete.justificativa", "flag": "vermelho", "mensagem": "Bilhetes duplicados para o mesmo CPF sem justificativa" },
+    { "id": "R08", "aspecto": "A04b", "condicao": "hospedagem.checkin < evento.data - 1d || hospedagem.checkout > evento.data + 1d", "flag": "amarelo", "mensagem": "Hospedagem fora da janela do evento" },
+    { "id": "R09", "aspecto": "A04b", "condicao": "hospedagem.cpf NOT IN convidados_aprovados", "flag": "vermelho", "mensagem": "HCP hospedado não estava nos convidados aprovados" },
+    { "id": "R10", "aspecto": "A05b", "condicao": "cupom.tipo == 'HCP' && cupom.valor > 180", "flag": "amarelo", "mensagem": "Per capita HCP acima do limite de R$ 180" },
+    { "id": "R11", "aspecto": "A05b", "condicao": "cupom.tipo == 'staff' && cupom.valor > 120", "flag": "amarelo", "mensagem": "Per capita staff acima do limite de R$ 120" },
+    { "id": "R12", "aspecto": "A05b", "condicao": "cupom.tem_cover == true", "flag": "vermelho", "mensagem": "Cover charge identificado no cupom (vedado)" },
+    { "id": "R13", "aspecto": "A05b", "condicao": "cupom.gorjeta_pct > 10", "flag": "amarelo", "mensagem": "Gorjeta acima de 10% (taxa de serviço padrão)" },
+    { "id": "R14", "aspecto": "A05b", "condicao": "cupom.frigobar contém item fora de [água, refrigerante]", "flag": "amarelo", "mensagem": "Frigobar com itens não autorizados" },
+    { "id": "R15", "aspecto": "A05c", "condicao": "cupom.tipo_refeicao == 'almoço' && cupom.tem_alcool", "flag": "vermelho", "mensagem": "Bebida alcoólica em almoço (vedada)" },
+    { "id": "R16", "aspecto": "A05c", "condicao": "cupom.tipo_refeicao == 'jantar' && cupom.long_necks > 2", "flag": "amarelo", "mensagem": "Mais de 2 long necks por pessoa em jantar" },
+    { "id": "R17", "aspecto": "A06", "condicao": "pagamento_speaker.data < evento.data", "flag": "vermelho", "mensagem": "Pagamento ao Speaker antes da realização do evento (não-antecipação)" },
+    { "id": "R18", "aspecto": "A06b", "condicao": "presenca.cpf NOT IN convidados_aprovados", "flag": "vermelho", "mensagem": "HCP presente no evento não constava na lista aprovada" },
+    { "id": "R19", "aspecto": "A07", "condicao": "!evento.medical_email_aprovacao_aula", "flag": "vermelho", "mensagem": "Aprovação Medical de aula/slides ausente" },
+    { "id": "R20", "aspecto": "A07", "condicao": "agenda.pct_cientifico < 75", "flag": "amarelo", "mensagem": "Agenda com < 75% de conteúdo científico" },
+    { "id": "R21a", "aspecto": "A08", "condicao": "soma(NFs) > PO.valor && estouro_pct <= 5", "flag": "amarelo", "mensagem": "Soma das NFs excede PO em até 5% — exige justificativa formal e ajuste de PO" },
+    { "id": "R21b", "aspecto": "A08", "condicao": "soma(NFs) > PO.valor && estouro_pct > 5", "flag": "vermelho", "mensagem": "Soma das NFs excede PO em mais de 5% — exige carta de crédito da agência ou aprovação excepcional" },
+    { "id": "R22", "aspecto": "A08", "condicao": "agencia.margem_pct > 25", "flag": "vermelho", "mensagem": "Margem da agência logística > 25% (regra global)" },
+    { "id": "R23", "aspecto": "A02", "condicao": "hcp.uf == 'MG' && !lei_transparencia.detalhamento_cpf", "flag": "amarelo", "mensagem": "HCP de MG sem detalhamento individual de transferência de valor" },
+    { "id": "R24", "aspecto": "A09", "condicao": "!evento.fotos_arquivadas", "flag": "amarelo", "mensagem": "Fotos do evento ausentes na pasta" }
+  ],
+
+  "evento_ancora": {
+    "id": "ID 183604",
+    "selas_id": "ZEUS-183604",
+    "tipo": "Standalone",
+    "titulo": "ZEUS — Reunião de Investigadores",
+    "data_realizacao": "2026-01-26",
+    "horario": "08:30-18:00",
+    "local": {
+      "nome": "Hotel Tivoli Mofarrej",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Alameda Santos, 1437"
+    },
+    "agencia_logistica": {
+      "nome": "LTN Eventos & Logística",
+      "cnpj": "12.345.678/0001-90",
+      "margem_pct_estimada": 22.5
+    },
+    "centro_custo": "BR-MED-ENDO-2026",
+    "po_coupa": {
+      "numero": "PO 8002546059",
+      "valor_aprovado": 520000.00,
+      "moeda": "BRL"
+    },
+    "orcamento_aprovado": 450000.00,
+    "valor_faturado_total": 478500.00,
+    "speaker_principal": "CPF-111.222.333-44",
+    "medical_lead": "Dra. Renata Vasconcelos",
+    "gerente_produto": "Ricardo Moretti",
+    "rep_solicitante": "Luana Albuquerque (REP-SP-018)",
+    "status_evento": "realizado",
+    "justificativa": "",
+    "justificativa_email_anexado": false,
+    "local_validado": false,
+    "local_validacao_evidencia": null,
+    "medical_email_aprovacao_aula": false,
+    "fotos_arquivadas": false,
+    "agenda": {
+      "pct_cientifico_calculado": 72,
+      "blocos": [
+        { "horario": "08:30-09:00", "titulo": "Credenciamento e café", "tipo": "logistico" },
+        { "horario": "09:00-10:30", "titulo": "Atualização em fisiopatologia da DM2 pediátrica", "tipo": "cientifico" },
+        { "horario": "10:30-11:00", "titulo": "Coffee break", "tipo": "logistico" },
+        { "horario": "11:00-12:30", "titulo": "Estudo SUSTAIN-Peds: dados de eficácia", "tipo": "cientifico" },
+        { "horario": "12:30-14:00", "titulo": "Almoço e networking", "tipo": "logistico" },
+        { "horario": "14:00-15:30", "titulo": "Apresentação institucional Novo Nordisk e portfólio", "tipo": "promocional" },
+        { "horario": "15:30-17:00", "titulo": "Casos clínicos e discussão", "tipo": "cientifico" }
+      ]
+    }
+  },
+
+  "hcps_convidados": [
+    {
+      "cpf": "111.222.333-44",
+      "nome_canonico": "Dr. Carlos Eduardo Silva",
+      "nome_bilhete": "CARLOS SILVA",
+      "crm": "CRM/SP 78521",
+      "uf": "SP",
+      "segmentacao_kol": "Nacional",
+      "papel_no_evento": "Speaker",
+      "fee_fmv": 18000.00,
+      "cap_fmv_anual": 80000.00,
+      "fmv_consumido_no_ano_antes_deste": 45000.00,
+      "cv_eletronico_valido_ate": "2027-08-15",
+      "justificativa_elegibilidade": "Investigador principal do estudo SUSTAIN-Peds no Brasil; KOL nacional em endocrinologia pediátrica.",
+      "aceite_servicos_selas": ["passagem", "hospedagem", "transfer", "refeicoes"]
+    },
+    {
+      "cpf": "222.333.444-55",
+      "nome_canonico": "Dra. Maria Aparecida Souza",
+      "nome_bilhete": "MARIA SOUZA",
+      "crm": "CRM/RJ 41203",
+      "uf": "RJ",
+      "segmentacao_kol": "Regional",
+      "papel_no_evento": "Convidado",
+      "fee_fmv": null,
+      "cv_eletronico_valido_ate": "2027-02-10",
+      "justificativa_elegibilidade": "Pediatra endocrinologista referência no Rio de Janeiro; participa de pesquisa clínica em diabetes infantil.",
+      "aceite_servicos_selas": ["passagem", "hospedagem", "transfer", "refeicoes"]
+    },
+    {
+      "cpf": "333.444.555-66",
+      "nome_canonico": "Dr. Pedro Henrique Pereira",
+      "nome_bilhete": "PEDRO PEREIRA",
+      "crm": "CRM/MG 22987",
+      "uf": "MG",
+      "segmentacao_kol": "Regional",
+      "papel_no_evento": "Convidado",
+      "fee_fmv": null,
+      "cv_eletronico_valido_ate": "2027-11-30",
+      "justificativa_elegibilidade": "Endocrinologista pediátrico; referência regional em Belo Horizonte.",
+      "aceite_servicos_selas": ["passagem", "hospedagem", "transfer", "refeicoes"]
+    },
+    {
+      "cpf": "444.555.666-77",
+      "nome_canonico": "Dra. Juliana Ribeiro Lima",
+      "nome_bilhete": "JULIANA LIMA",
+      "crm": "CRM/SP 65478",
+      "uf": "SP",
+      "segmentacao_kol": "Local",
+      "papel_no_evento": "Não convidado",
+      "fee_fmv": null,
+      "cv_eletronico_valido_ate": null,
+      "justificativa_elegibilidade": null,
+      "aceite_servicos_selas": [],
+      "_observacao": "HCP que aparece na lista de presença mas NÃO foi convidado formalmente"
+    },
+    {
+      "cpf": "555.666.777-88",
+      "nome_canonico": "Dr. Fernando Augusto Costa",
+      "nome_bilhete": "FERNANDO COSTA",
+      "crm": "CRM/RS 33102",
+      "uf": "RS",
+      "segmentacao_kol": "Regional",
+      "papel_no_evento": "Convidado",
+      "fee_fmv": null,
+      "cv_eletronico_valido_ate": "2024-09-12",
+      "justificativa_elegibilidade": "Endocrinologista pediátrico; histórico de participação em eventos NN.",
+      "aceite_servicos_selas": ["passagem", "hospedagem", "refeicoes"],
+      "_observacao": "CV Eletrônico expirado"
+    }
+  ],
+
+  "evidencias": {
+    "bilhetes_aereos": [
+      {
+        "id": "BIL-001",
+        "cpf": "111.222.333-44",
+        "passageiro_bilhete": "CARLOS SILVA",
+        "trecho": "GIG-GRU",
+        "data_ida": "2026-03-14",
+        "data_volta": "2026-03-14",
+        "classe": "executiva",
+        "valor": 4850.00,
+        "aprovacao_email_anexada": false,
+        "_observacao": "EXECUTIVA SEM APROVAÇÃO → flag vermelho"
+      },
+      {
+        "id": "BIL-002",
+        "cpf": "222.333.444-55",
+        "passageiro_bilhete": "MARIA SOUZA",
+        "trecho": "GIG-GRU",
+        "data_ida": "2026-03-13",
+        "data_volta": "2026-03-15",
+        "classe": "economica",
+        "valor": 1240.00,
+        "aprovacao_email_anexada": null
+      },
+      {
+        "id": "BIL-003",
+        "cpf": "333.444.555-66",
+        "passageiro_bilhete": "PEDRO PEREIRA",
+        "trecho": "CNF-GRU",
+        "data_ida": "2026-03-13",
+        "data_volta": "2026-03-15",
+        "classe": "economica",
+        "valor": 980.00
+      },
+      {
+        "id": "BIL-004",
+        "cpf": "555.666.777-88",
+        "passageiro_bilhete": "FERNANDO COSTA",
+        "trecho": "POA-GRU",
+        "data_ida": "2026-03-14",
+        "data_volta": "2026-03-14",
+        "classe": "economica",
+        "valor": 1620.00
+      },
+      {
+        "id": "BIL-005",
+        "cpf": "555.666.777-88",
+        "passageiro_bilhete": "FERNANDO COSTA",
+        "trecho": "GRU-POA",
+        "data_ida": "2026-03-14",
+        "data_volta": "2026-03-14",
+        "classe": "economica",
+        "valor": 1480.00,
+        "justificativa": null,
+        "_observacao": "BILHETE DUPLICADO sem justificativa → flag vermelho"
+      }
+    ],
+
+    "rooming_list": [
+      {
+        "id": "RL-001",
+        "cpf": "222.333.444-55",
+        "hospede_nome": "Maria Aparecida Souza",
+        "quarto": 304,
+        "checkin": "2026-03-12",
+        "checkout": "2026-03-15",
+        "diarias": 3,
+        "valor_total": 2340.00,
+        "_observacao": "CHECK-IN 2 DIAS ANTES → flag amarelo (janela esperada D-1 a D+1)"
+      },
+      {
+        "id": "RL-002",
+        "cpf": "333.444.555-66",
+        "hospede_nome": "Pedro Henrique Pereira",
+        "quarto": 412,
+        "checkin": "2026-03-13",
+        "checkout": "2026-03-15",
+        "diarias": 2,
+        "valor_total": 1560.00
+      },
+      {
+        "id": "RL-003",
+        "cpf": "555.666.777-88",
+        "hospede_nome": "Fernando Augusto Costa",
+        "quarto": 501,
+        "checkin": "2026-03-14",
+        "checkout": "2026-03-15",
+        "diarias": 1,
+        "valor_total": 780.00
+      }
+    ],
+
+    "cupons_ab": [
+      {
+        "id": "CUP-001",
+        "quarto": 304,
+        "cpf_resolvido_via_rl": "222.333.444-55",
+        "tipo_consumidor": "HCP",
+        "tipo_refeicao": "almoco",
+        "data": "2026-03-13",
+        "valor_total": 245.00,
+        "itens": [
+          { "descricao": "Risoto de funghi", "valor": 92.00 },
+          { "descricao": "Taça de vinho tinto Cabernet", "valor": 68.00 },
+          { "descricao": "Sobremesa", "valor": 45.00 },
+          { "descricao": "Taxa de serviço (10%)", "valor": 20.50 },
+          { "descricao": "Cover music", "valor": 19.50 }
+        ],
+        "tem_alcool": true,
+        "tem_cover": true,
+        "gorjeta_pct": 10,
+        "_observacao": "TRIPLO ALERTA: per capita > 180 + bebida em almoço + cover charge"
+      },
+      {
+        "id": "CUP-002",
+        "quarto": 412,
+        "cpf_resolvido_via_rl": "333.444.555-66",
+        "tipo_consumidor": "HCP",
+        "tipo_refeicao": "jantar",
+        "data": "2026-03-13",
+        "valor_total": 168.00,
+        "itens": [
+          { "descricao": "Filé com risoto", "valor": 95.00 },
+          { "descricao": "Long neck cerveja (1)", "valor": 22.00 },
+          { "descricao": "Sobremesa", "valor": 35.00 },
+          { "descricao": "Taxa de serviço (10%)", "valor": 16.00 }
+        ],
+        "tem_alcool": true,
+        "long_necks": 1,
+        "tem_cover": false,
+        "gorjeta_pct": 10
+      },
+      {
+        "id": "CUP-003",
+        "quarto": 412,
+        "cpf_resolvido_via_rl": "333.444.555-66",
+        "tipo_consumidor": "HCP",
+        "tipo_refeicao": "frigobar",
+        "data": "2026-03-14",
+        "valor_total": 48.00,
+        "itens": [
+          { "descricao": "Água mineral", "valor": 12.00 },
+          { "descricao": "Refrigerante", "valor": 15.00 },
+          { "descricao": "Chocolate Toblerone", "valor": 21.00 }
+        ],
+        "_observacao": "FRIGOBAR com chocolate (item não autorizado)"
+      },
+      {
+        "id": "CUP-004",
+        "quarto": 501,
+        "cpf_resolvido_via_rl": "555.666.777-88",
+        "tipo_consumidor": "HCP",
+        "tipo_refeicao": "jantar",
+        "data": "2026-03-14",
+        "valor_total": 175.00,
+        "itens": [
+          { "descricao": "Picanha grelhada", "valor": 110.00 },
+          { "descricao": "Acompanhamentos", "valor": 30.00 },
+          { "descricao": "Sobremesa", "valor": 35.00 }
+        ],
+        "tem_alcool": false,
+        "gorjeta_pct": 0
+      }
+    ],
+
+    "lista_presenca": [
+      { "cpf": "111.222.333-44", "nome": "Carlos Eduardo Silva", "horario_assinatura": "08:42", "via_edc": true },
+      { "cpf": "222.333.444-55", "nome": "Maria Aparecida Souza", "horario_assinatura": "08:51", "via_edc": true },
+      { "cpf": "333.444.555-66", "nome": "Pedro Henrique Pereira", "horario_assinatura": "08:38", "via_edc": true },
+      { "cpf": "555.666.777-88", "nome": "Fernando Augusto Costa", "horario_assinatura": "09:05", "via_edc": true },
+      {
+        "cpf": "444.555.666-77",
+        "nome": "Juliana Ribeiro Lima",
+        "horario_assinatura": "09:18",
+        "via_edc": true,
+        "_observacao": "HCP NÃO ESTAVA NA LISTA DE CONVIDADOS APROVADOS → flag vermelho"
+      }
+    ],
+
+    "notas_fiscais": [
+      {
+        "id": "NF-001",
+        "fornecedor": "LTN Eventos & Logística",
+        "cnpj_fornecedor": "12.345.678/0001-90",
+        "categoria": "logistica_pacote",
+        "descricao": "Logística completa: passagens + hospedagem + transfer + A&B",
+        "valor": 423500.00,
+        "data_emissao": "2026-03-20"
+      },
+      {
+        "id": "NF-002",
+        "fornecedor": "Hotel Tivoli Mofarrej",
+        "cnpj_fornecedor": "98.765.432/0001-12",
+        "categoria": "espaco_evento",
+        "descricao": "Locação de espaço + coffee + almoço (40 pax)",
+        "valor": 55000.00,
+        "data_emissao": "2026-03-17"
+      }
+    ],
+
+    "pagamentos_speaker": [
+      {
+        "id": "PAG-001",
+        "cpf_speaker": "111.222.333-44",
+        "valor": 18000.00,
+        "data_pagamento": "2026-03-10",
+        "modalidade": "PJ",
+        "_observacao": "PAGAMENTO ANTERIOR À DATA DO EVENTO (14/03) → flag vermelho não-antecipação"
+      }
+    ]
+  },
+
+  "lei_transparencia": {
+    "registros_por_hcp": [
+      { "cpf": "111.222.333-44", "passagem": 4850.00, "hospedagem": 0, "alimentacao": 0, "transfer": 180.00, "fee": 18000.00 },
+      { "cpf": "222.333.444-55", "passagem": 1240.00, "hospedagem": 2340.00, "alimentacao": 245.00, "transfer": 180.00, "fee": 0 },
+      { "cpf": "333.444.555-66", "passagem": 980.00, "hospedagem": 1560.00, "alimentacao": 216.00, "transfer": 180.00, "fee": 0, "_obs_mg": "HCP de MG — exigência de detalhamento granular" },
+      { "cpf": "555.666.777-88", "passagem": 3100.00, "hospedagem": 780.00, "alimentacao": 175.00, "transfer": 180.00, "fee": 0 }
+    ],
+    "detalhamento_individual_mg_completo": false
+  },
+
+  "flags_esperadas": [
+    { "id": "F01", "regra": "R01", "aspecto": "A01", "gravidade": "vermelho", "descricao": "Justificativa do evento vazia no SELAS", "evidencias_relacionadas": ["evento.justificativa"], "tratativa_status": "aberto" },
+    { "id": "F02", "regra": "R03", "aspecto": "A02", "gravidade": "amarelo", "descricao": "CV Eletrônico expirado para Dr. Fernando Costa (validade até 09/2024)", "evidencias_relacionadas": ["hcp:555.666.777-88"], "tratativa_status": "aberto" },
+    { "id": "F03", "regra": "R05", "aspecto": "A03", "gravidade": "amarelo", "descricao": "Validação anti-luxo do local não arquivada", "evidencias_relacionadas": ["evento.local"], "tratativa_status": "aberto" },
+    { "id": "F04", "regra": "R06", "aspecto": "A04", "gravidade": "vermelho", "descricao": "Bilhete em classe executiva para Dr. Carlos Silva sem e-mail de aprovação", "evidencias_relacionadas": ["BIL-001"], "tratativa_status": "aberto" },
+    { "id": "F05", "regra": "R07", "aspecto": "A04", "gravidade": "vermelho", "descricao": "Bilhetes duplicados para Dr. Fernando Costa (BIL-004 e BIL-005) sem justificativa", "evidencias_relacionadas": ["BIL-004", "BIL-005"], "tratativa_status": "aberto" },
+    { "id": "F06", "regra": "R08", "aspecto": "A04b", "gravidade": "amarelo", "descricao": "Hospedagem da Dra. Maria Souza com check-in 2 dias antes do evento", "evidencias_relacionadas": ["RL-001"], "tratativa_status": "aberto" },
+    { "id": "F07", "regra": "R10", "aspecto": "A05b", "gravidade": "amarelo", "descricao": "Cupom CUP-001 com per capita R$ 245 (acima do limite R$ 180 para HCP)", "evidencias_relacionadas": ["CUP-001"], "tratativa_status": "aberto" },
+    { "id": "F08", "regra": "R12", "aspecto": "A05b", "gravidade": "vermelho", "descricao": "Cover charge no cupom CUP-001 (item vedado)", "evidencias_relacionadas": ["CUP-001"], "tratativa_status": "aberto" },
+    { "id": "F09", "regra": "R14", "aspecto": "A05b", "gravidade": "amarelo", "descricao": "Frigobar (CUP-003) com chocolate — item fora de água/refrigerante", "evidencias_relacionadas": ["CUP-003"], "tratativa_status": "aberto" },
+    { "id": "F10", "regra": "R15", "aspecto": "A05c", "gravidade": "vermelho", "descricao": "Bebida alcoólica em almoço (CUP-001 — taça de vinho)", "evidencias_relacionadas": ["CUP-001"], "tratativa_status": "aberto" },
+    { "id": "F11", "regra": "R17", "aspecto": "A06", "gravidade": "vermelho", "descricao": "Pagamento ao Dr. Carlos Silva em 10/03 — antes da data do evento (14/03)", "evidencias_relacionadas": ["PAG-001"], "tratativa_status": "aberto" },
+    { "id": "F12", "regra": "R18", "aspecto": "A06b", "gravidade": "vermelho", "descricao": "Dra. Juliana Lima presente na lista mas não constava nos convidados aprovados", "evidencias_relacionadas": ["lista_presenca:444.555.666-77"], "tratativa_status": "aberto" },
+    { "id": "F13", "regra": "R19", "aspecto": "A07", "gravidade": "vermelho", "descricao": "E-mail de aprovação Medical de aula/slides ausente", "evidencias_relacionadas": ["evento.medical_email_aprovacao_aula"], "tratativa_status": "aberto" },
+    { "id": "F14", "regra": "R20", "aspecto": "A07", "gravidade": "amarelo", "descricao": "Agenda com 72% de conteúdo científico (limite mínimo: 75%)", "evidencias_relacionadas": ["evento.agenda"], "tratativa_status": "aberto" },
+    { "id": "F15", "regra": "R21b", "aspecto": "A08", "gravidade": "vermelho", "descricao": "Soma das NFs (R$ 478.500) excede valor da PO (R$ 450.000) em R$ 28.500 (6,33%) — acima do limite de 5%", "evidencias_relacionadas": ["NF-001", "NF-002", "PO-BR-2026-04412"], "tratativa_status": "aberto" },
+    { "id": "F16", "regra": "R23", "aspecto": "A02", "gravidade": "amarelo", "descricao": "HCP de MG (Dr. Pedro Pereira) sem detalhamento individual completo de Lei da Transparência", "evidencias_relacionadas": ["hcp:333.444.555-66"], "tratativa_status": "aberto" },
+    { "id": "F17", "regra": "R24", "aspecto": "A09", "gravidade": "amarelo", "descricao": "Fotos do evento ausentes na pasta de auditoria", "evidencias_relacionadas": ["evento.fotos"], "tratativa_status": "aberto" }
+  ],
+
+  "itens_conformes_para_demo": [
+    "Lista de presença coletada via EDC para 4 dos 5 participantes",
+    "Bilhetes em classe econômica para 3 HCPs (BIL-002, BIL-003, BIL-004) — conforme política",
+    "Hospedagens dentro da janela esperada para 2 HCPs (RL-002, RL-003)",
+    "Cupom CUP-002 (jantar Dr. Pedro): dentro do limite R$ 180, 1 long neck (permitido), sem cover, sem alcool em almoço",
+    "Cupom CUP-004 (jantar Dr. Fernando): dentro do limite, sem alcool, sem cover, sem gorjeta excessiva",
+    "Margem da agência LTN: 22.5% (abaixo do limite global de 25%)",
+    "Speaker Dr. Carlos com FMV consumido R$ 45.000 + R$ 18.000 deste evento = R$ 63.000 — abaixo do cap anual R$ 80.000",
+    "CV Eletrônico válido para 4 dos 5 HCPs"
+  ],
+
+  "kpis_dashboard": {
+    "evento_atual": {
+      "total_aspectos": 12,
+      "aspectos_aplicaveis_standalone_ltn": 11,
+      "aspectos_conformes": 2,
+      "aspectos_com_alerta_amarelo": 5,
+      "aspectos_com_alerta_vermelho": 4,
+      "evidencias_recebidas": 18,
+      "evidencias_pendentes": 3,
+      "tempo_estimado_pasta_perfeita_horas": 0.5,
+      "tempo_processo_atual_horas": 12
+    },
+    "agregado_simulado": {
+      "eventos_auditados_2026": 47,
+      "eventos_pasta_perfeita": 31,
+      "eventos_pendentes": 16,
+      "reducao_esforco_manual_pct": 67,
+      "gaps_compliance_cobertos_vs_processo_atual": 5
+    }
+  },
+
+  "templates_email": [
+    {
+      "id": "TPL-DOC-FALTANTE",
+      "assunto": "[NN-Auditoria] Evento {{evento_id}} — Documento pendente: {{nome_documento}}",
+      "corpo": "Prezados {{agencia}},\n\nO evento {{evento_titulo}} (ID {{evento_id}}, realizado em {{data_evento}}) requer o seguinte documento ainda não recebido:\n\n• {{nome_documento}}\n• Aspecto do checklist: {{aspecto}}\n• Prazo de envio: {{prazo}}\n\nLink direto para upload: {{link_portal}}\n\nAtenciosamente,\nTime de Auditoria — Novo Nordisk Brasil"
+    },
+    {
+      "id": "TPL-DIVERG-VALOR",
+      "assunto": "[NN-Auditoria] Evento {{evento_id}} — Divergência de valor identificada",
+      "corpo": "Prezados {{agencia}},\n\nForam identificadas as seguintes divergências de valor:\n\n{{lista_divergencias}}\n\nSolicitamos justificativa formal e/ou correção dos documentos no prazo de 48h.\n\nAtenciosamente,\nTime de Auditoria — Novo Nordisk Brasil"
+    },
+    {
+      "id": "TPL-CORRECAO-DOC",
+      "assunto": "[NN-Auditoria] Evento {{evento_id}} — Correção de documento solicitada",
+      "corpo": "Prezados {{agencia}},\n\nO documento {{nome_documento}} apresenta a seguinte inconsistência: {{descricao_inconsistencia}}.\n\nSolicitamos reenvio corrigido no link: {{link_portal}}\n\nAtenciosamente,\nTime de Auditoria — Novo Nordisk Brasil"
+    },
+    {
+      "id": "TPL-PEND-RESOLVIDA",
+      "assunto": "[NN-Auditoria] Evento {{evento_id}} — Pendência resolvida",
+      "corpo": "Prezados {{agencia}},\n\nConfirmamos a resolução da seguinte pendência: {{descricao_pendencia}}.\n\nO evento avança para próxima etapa de auditoria.\n\nAtenciosamente,\nTime de Auditoria — Novo Nordisk Brasil"
+    }
+  ],
+
+  "_nota_arquitetural_segundo_evento": "O evento abaixo (EVT-2026-0287) é uma versão CONDENSADA — só os campos suficientes para popular o dashboard executivo e a tela de listagem de eventos com um caso de contraste 'pasta perfeita'. Quando o usuário clica nele, a UI mostra um drawer com sumário positivo (sem disparo de regras). Não tem flags porque é o caso conforme — todas as 11 regras aplicáveis ao Standalone-LTN passariam.",
+
+  "evento_contraste": {
+    "id": "EVT-2026-0287",
+    "selas_id": "SELAS-78562",
+    "tipo": "Standalone",
+    "titulo": "Standalone Cardiologia — Atualização em DM2 e Risco Cardiovascular",
+    "data_realizacao": "2026-02-21",
+    "horario": "08:00-17:30",
+    "local": {
+      "nome": "Hotel Pullman Vila Olímpia",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "endereco": "Rua Olimpíadas, 205"
+    },
+    "agencia_logistica": {
+      "nome": "LTN Eventos & Logística",
+      "cnpj": "12.345.678/0001-90",
+      "margem_pct_estimada": 21.0
+    },
+    "centro_custo": "BR-MED-CARDIO-2026",
+    "po_coupa": {
+      "numero": "PO-BR-2026-03789",
+      "valor_aprovado": 380000.00,
+      "moeda": "BRL"
+    },
+    "orcamento_aprovado": 380000.00,
+    "valor_faturado_total": 372480.00,
+    "valor_faturado_vs_po_pct": -1.98,
+    "speaker_principal": "CPF-666.777.888-99",
+    "medical_lead": "Dr. Henrique Almeida",
+    "gerente_produto": "Beatriz Cordeiro",
+    "rep_solicitante": "Marcelo Tavares (REP-SP-024)",
+    "status_evento": "encerrado_pasta_perfeita",
+    "data_encerramento_pasta": "2026-03-04",
+    "justificativa": "Atualização clínica em diabetes tipo 2 e risco cardiovascular para cardiologistas e endocrinologistas da região metropolitana de São Paulo, com foco nos resultados do estudo SUSTAIN-CV. O evento responde à necessidade identificada em pesquisa de mercado de junho/2025 sobre lacunas de conhecimento em manejo cardiovascular do paciente diabético. Aprovação de propósito documentada em e-mail do GP Beatriz Cordeiro de 12/12/2025, anexo.",
+    "justificativa_email_anexado": true,
+    "local_validado": true,
+    "local_validacao_evidencia": "Print Booking + e-mail aprovação Jurídico (Tamara Sarmento, 18/12/2025) anexados",
+    "medical_email_aprovacao_aula": true,
+    "medical_email_aprovacao_data": "2026-02-08",
+    "fotos_arquivadas": true,
+    "agenda_pct_cientifico": 82,
+    "kpis_evento": {
+      "total_aspectos_aplicaveis": 11,
+      "aspectos_conformes": 11,
+      "aspectos_amarelo": 0,
+      "aspectos_vermelho": 0,
+      "evidencias_recebidas": 24,
+      "evidencias_pendentes": 0,
+      "tempo_real_pasta_perfeita_horas": 3.2,
+      "n_hcps_convidados": 32,
+      "n_hcps_compareceram": 30,
+      "n_hcps_mg": 4,
+      "lei_transparencia_detalhada_mg": true
+    },
+    "destaque_demo": "Mesmo evento, mesma agência, mesmo período. Diferença: o requisitante preencheu o checklist no momento da criação, a Medical anexou aprovação de aula no SELAS antes do convite, o jurídico validou o local com print, e a LTN enviou a planilha CPF↔consumo padronizada. Resultado: pasta perfeita em 3,2h vs 12h+ do processo atual."
+  }
+}
